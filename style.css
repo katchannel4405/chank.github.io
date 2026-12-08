@@ -28,7 +28,7 @@ img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 
 /* ---------- 制作表記 ---------- */
-.credit { text-align: center; font-size: 11px; color: var(--muted); background: var(--bg2); padding: 4px 12px; border-bottom: 1px solid var(--line); }
+.credit { text-align: center; font-size: 13.5px; color: var(--muted); background: var(--bg2); padding: 4px 12px; border-bottom: 1px solid var(--line); }
 
 /* ---------- ヘッダー ---------- */
 header {
