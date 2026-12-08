@@ -9,6 +9,9 @@ document.querySelectorAll(".menu-btn").forEach(btn => {
   });
 });
 
+// メールのリンク（アドレスは自動収集されにくいよう分けて書いておき、ここで組み立てる）
+document.querySelectorAll(".js-mail").forEach(a => { a.href = "mailto:" + ["shogo.katsuki.work", "gmail.com"].join("@"); });
+
 // フッターの年
 document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
 

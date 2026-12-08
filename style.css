@@ -395,6 +395,9 @@ footer {
 }
 footer .links { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
 footer .links a:hover { color: var(--text); }
+footer .sns-links { margin-bottom: 16px; }
+footer .sns-links a { display: inline-flex; align-items: center; gap: 6px; }
+footer .sns-ico { width: 18px; height: 18px; }
 
 /* ---------- スマホ ---------- */
 @media (max-width: 720px) {
