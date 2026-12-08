@@ -300,6 +300,24 @@ section.block { padding: 80px 0 10px; }
 .tl-host { font-size: 13px; color: var(--muted); }
 .roles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .roles span { font-size: 12px; padding: 1px 10px; border-radius: 6px; background: var(--accent-dim); color: var(--accent2); }
+/* 活動歴：配信ボタンと詳細ボタンの段 */
+.tl-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 10px; }
+.tl-actions .yt-btns { margin-top: 0; }
+.detail-btn {
+  margin-left: auto; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  background: transparent; color: var(--accent2); border: 1px solid var(--accent); border-radius: 8px; padding: 4px 14px;
+  transition: background .2s;
+}
+.detail-btn:hover, .tl.open .detail-btn { background: var(--accent-dim); }
+/* 詳細の中身：なめらかに開閉 */
+.tl-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.tl.open .tl-detail { grid-template-rows: 1fr; }
+.tl-detail-inner { overflow: hidden; }
+.tl.open .tl-detail-inner { padding-top: 14px; margin-top: 12px; border-top: 1px solid var(--line); }
+.tl-detail-inner p { font-size: 14px; line-height: 1.9; color: var(--text); }
+.tl-detail-inner p + p { margin-top: 10px; }
+.tl-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.tl-images img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 .yt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .yt-btn {
   margin-top: 0; font: inherit; font-size: 13px; cursor: pointer;

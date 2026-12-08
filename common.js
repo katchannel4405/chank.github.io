@@ -336,7 +336,10 @@ function renderTimeline(items, tabsEl, listEl, fallbackYt) {
         [].concat(it.yt && it.yt.length ? it.yt : (fallbackYt || [])).map(ytEmbed).filter(Boolean);
       // ytLabels: ["DAY1", "DAY2"] のように書くとボタンの（）内に表示
       const label = (i) => srcs.length > 1 ? `▶ 配信アーカイブを見る（${(it.ytLabels && it.ytLabels[i]) || i + 1}）` : "▶ 配信アーカイブを見る";
-      const dot = it.dot || DOT_COLORS[it.game] || "#7ee08a";  // dot: "#色" で個別指定も可
+      const dot = it.dot || DOT_COLORS[it.game] || "#7ee08a";
+      // 詳細（文章 detail と 画像 images）があるときだけ「詳細」ボタンを出す
+      const images = [].concat(it.images || []).filter(Boolean);
+      const hasDetail = !!(it.detail && String(it.detail).trim()) || images.length > 0;  // dot: "#色" で個別指定も可
       return `<li style="--dot:${dot}">
         <div class="tl">
           <div class="tl-head">
@@ -346,8 +349,16 @@ function renderTimeline(items, tabsEl, listEl, fallbackYt) {
           <div class="tl-title">${esc(it.title)}</div>
           ${it.host ? `<div class="tl-host">${esc(it.host)}</div>` : ""}
           ${it.roles && it.roles.length ? `<div class="roles">${it.roles.map(r => `<span>${esc(r)}</span>`).join("")}</div>` : ""}
-          ${srcs.length ? `<div class="yt-btns">${srcs.map((src, i) =>
-            `<button type="button" class="yt-btn" data-src="${esc(src)}" data-label="${esc(label(i))}">${esc(label(i))}</button>`).join("")}</div>` : ""}
+          ${(srcs.length || hasDetail) ? `<div class="tl-actions">
+            ${srcs.length ? `<div class="yt-btns">${srcs.map((src, i) =>
+              `<button type="button" class="yt-btn" data-src="${esc(src)}" data-label="${esc(label(i))}">${esc(label(i))}</button>`).join("")}</div>` : ""}
+            ${hasDetail ? `<button type="button" class="detail-btn" aria-expanded="false">詳細 ↓</button>` : ""}
+          </div>` : ""}
+          ${hasDetail ? `<div class="tl-detail"><div class="tl-detail-inner">
+            ${images.length ? `<div class="tl-images">${images.map(src =>
+              `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(it.title)} の写真" loading="lazy"></a>`).join("")}</div>` : ""}
+            ${it.detail ? String(it.detail).trim().split(/\n\s*\n/).map(par => `<p>${esc(par).replace(/\n/g, "<br>")}</p>`).join("") : ""}
+          </div></div>` : ""}
         </div>
       </li>`;
     }).join("");
@@ -358,7 +369,8 @@ function renderTimeline(items, tabsEl, listEl, fallbackYt) {
       btns.forEach(btn => {
         btn.addEventListener("click", () => {
           const open = btn.classList.contains("open");
-          const old = group.nextElementSibling;
+          const row = group.closest(".tl-actions") || group;
+          const old = row.nextElementSibling;
           if (old && old.classList.contains("yt-wrap")) old.remove();
           btns.forEach(b => { b.classList.remove("open"); b.textContent = b.dataset.label; });
           if (open) return;
@@ -366,13 +378,23 @@ function renderTimeline(items, tabsEl, listEl, fallbackYt) {
           wrap.className = "yt-wrap";
           wrap.innerHTML = `<iframe src="${btn.dataset.src}" title="YouTube" loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-          group.after(wrap);
+          row.after(wrap);
           btn.classList.add("open");
           btn.textContent = "✕ 閉じる";
         });
       });
     });
   }
+
+  // 「詳細」ボタン：押すと枠が広がって画像と文章が出る
+  listEl.addEventListener("click", e => {
+    const btn = e.target.closest(".detail-btn");
+    if (!btn) return;
+    const card = btn.closest(".tl");
+    const open = card.classList.toggle("open");
+    btn.textContent = open ? "閉じる ↑" : "詳細 ↓";
+    btn.setAttribute("aria-expanded", open);
+  });
 
   drawTabs();
   drawList();
