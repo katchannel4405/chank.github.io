@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>できること・依頼 | ちゃんく / DJ Chang.K</title>
+<meta name="description" content="大会の企画・運営、配信、機材設営、DJ出演などのご依頼はこちら。">
+<meta property="og:title" content="できること・依頼 | ちゃんく / DJ Chang.K">
+<meta property="og:description" content="大会運営・配信・機材設営・DJ出演のご依頼">
+<meta property="og:image" content="icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo">Chang<span>.</span>K</a>
+    <button class="menu-btn" type="button">MENU</button>
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="otoge.html">ちゃんく（音ゲー・企画）</a></li>
+      <li><a href="dj.html">DJ Chang.K</a></li>
+      <li><a href="request.html" class="current">できること・依頼</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero small">
+  <h1>できること・依頼</h1>
+  <p class="lead">予算や手持ち機材をヒアリングしたうえで、“何とかする”。</p>
+</section>
+
+<main>
+
+  <!-- ================= できること ================= -->
+  <section class="block" style="padding-top:20px">
+    <div class="sec-title"><h2>できること</h2><small>SERVICES</small></div>
+    <div class="can">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>音ゲー大会の企画・運営</h3>
+        <ul>
+          <li>大会の主催・運営リーダー</li>
+          <li>企画の補助、予選進行</li>
+          <li>当日の選手案内</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>配信</h3>
+        <ul>
+          <li>大会配信の構築・オペレーション</li>
+          <li>スタジオ設営</li>
+          <li>本戦の現地カメラ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>現場設営・機材</h3>
+        <ul>
+          <li>予算・手持ち機材のヒアリングから相談</li>
+          <li>マイク・ミキサー・スピーカー等の<a class="accent" href="index.html#gear">所有機材</a>を使った設営</li>
+          <li>完璧だけにこだわらず、納得できる形に</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>DJ出演</h3>
+        <ul>
+          <li>音ゲー・ボカロ・アニメ中心</li>
+          <li>使用機材 DDJ-FLX4</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">05</div>
+        <h3>企画運営補助</h3>
+        <ul>
+          <li>イベント当日の受付・入場管理</li>
+          <li>QRコードで入場受付ができる自作システムの導入</li>
+          <li>StellaRhythm-vol.3- で紙の名簿から移行し、入場時の流れを円滑化</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">主な活動地域は京都・大阪・名古屋。オンラインでの対応や、それ以外の地域についても、まずはお気軽にご相談ください。</p>
+  </section>
+
+  <!-- ================= 依頼フォーム ================= -->
+  <section class="block" id="form">
+    <div class="sec-title"><h2>依頼する</h2><small>REQUEST</small></div>
+    <div class="card">
+      <p class="muted" style="margin-bottom:24px">下の項目を入力して「XのDMで送る」を押すと、入力した内容が書き込まれた状態でXのDM画面が開きます。あとは送信を押すだけです。Xが開かない場合は、メールでも送ることができます。</p>
+
+      <form class="form" id="reqForm" onsubmit="return false">
+        <div>
+          <label class="ttl">依頼の種類<span class="req">必須</span></label>
+          <div class="cats">
+            <input type="radio" name="type" id="t1" value="音ゲー大会に関する依頼"><label for="t1">音ゲー大会<small>企画・運営・配信など</small></label>
+            <input type="radio" name="type" id="t2" value="現場設営・配信に関する依頼"><label for="t2">現場設営・配信<small>機材・音響・配信設備</small></label>
+            <input type="radio" name="type" id="t3" value="DJ出演の依頼"><label for="t3">DJ出演<small>DJ Chang.K として</small></label>
+            <input type="radio" name="type" id="t4" value="その他の依頼・相談"><label for="t4">その他<small>上に当てはまらないもの</small></label>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label class="ttl" for="name">お名前<span class="req">必須</span></label>
+            <input type="text" id="name" placeholder="例: ○○（@xxxx）">
+          </div>
+          <div>
+            <label class="ttl" for="event">イベント・大会名<span class="opt">任意</span></label>
+            <input type="text" id="event" placeholder="例: ○○杯 / 未定">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label class="ttl" for="date">日時<span class="opt">任意</span></label>
+            <input type="text" id="date" placeholder="例: 2027年3月中旬の土日 / 未定">
+          </div>
+          <div>
+            <label class="ttl" for="place">場所<span class="opt">任意</span></label>
+            <input type="text" id="place" placeholder="例: 大阪・○○ / オンライン">
+          </div>
+        </div>
+
+        <div>
+          <label class="ttl" for="detail">依頼内容<span class="req">必須</span></label>
+          <textarea id="detail" placeholder="例: 参加者30名ほどのオフライン大会の配信をお願いしたいです。カメラ1台とPCはこちらで用意できます。"></textarea>
+        </div>
+
+        <div>
+          <label class="ttl" for="budget">予算・報酬<span class="req">必須</span></label>
+          <input type="text" id="budget" placeholder="例: 交通費のみ / 要相談">
+          <p class="note" id="budgetNote" style="margin-top:8px">基本的に報酬等は頂いておりませんが、交通費やその他かかる費用はご負担いただくことがあります。お気軽にご相談ください。</p>
+        </div>
+
+        <div>
+          <label class="ttl">送信される文面<span class="opt">プレビュー</span></label>
+          <div class="preview" id="preview">入力するとここに文面が表示されます</div>
+        </div>
+
+        <div class="err" id="err"></div>
+
+        <div class="send">
+          <button type="button" id="sendX">XのDMで送る</button>
+          <button type="button" id="sendMail" class="sub">メールで送る</button>
+          <button type="button" id="copy" class="sub">文面をコピー</button>
+        </div>
+        <p class="note">※ DMの画面で送信を押すまで、内容が送られることはありません。うまく開かない場合は「文面をコピー」して <a class="accent" href="https://x.com/Wang_chank" target="_blank" rel="noopener">@Wang_chank</a> へのDMに貼り付けてください。</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="index.html">トップ</a>
+    <a href="otoge.html">ちゃんく（音ゲー・企画）</a>
+    <a href="dj.html">DJ Chang.K</a>
+  </div>
+  © <span class="year"></span> ちゃんく / DJ Chang.K
+</footer>
+
+<script src="common.js"></script>
+<script>
+/* =====================================================
+   ▼ 送り先の設定
+   ===================================================== */
+const X_USER_ID = "1639250313399111683";          // @Wang_chank の数字ID
+const MAIL = ["shogo.katsuki.work", "gmail.com"];  // メールアドレス（自動収集されにくいよう分割）
+
+/* ---------- ここから下は触らなくてOK ---------- */
+const $ = id => document.getElementById(id);
+const fields = ["name", "event", "date", "place", "detail", "budget"];
+
+// ?type=dj などで種類を最初から選択
+const preset = { taikai: "t1", setup: "t2", dj: "t3", other: "t4" }[new URLSearchParams(location.search).get("type")];
+if (preset) $(preset).checked = true;
+
+function values() {
+  const type = document.querySelector('input[name="type"]:checked');
+  const v = { type: type ? type.value : "" };
+  fields.forEach(f => v[f] = $(f).value.trim());
+  return v;
+}
+
+function buildText() {
+  const v = values();
+  const lines = [
+    `【${v.type || "依頼の種類を選んでください"}】`,
+    "",
+    `お名前：${v.name}`,
+  ];
+  if (v.event) lines.push(`イベント・大会名：${v.event}`);
+  if (v.date)  lines.push(`日時：${v.date}`);
+  if (v.place) lines.push(`場所：${v.place}`);
+  lines.push("", "■依頼内容", v.detail, "", `■予算・報酬：${v.budget}`);
+  lines.push("", "（ホームページの依頼フォームより）");
+  return lines.join("\n");
+}
+
+function check() {
+  const v = values();
+  const miss = [];
+  if (!v.type) miss.push("依頼の種類");
+  if (!v.name) miss.push("お名前");
+  if (!v.detail) miss.push("依頼内容");
+  if (!v.budget) miss.push("予算・報酬");
+  $("err").textContent = miss.length ? `未入力：${miss.join("・")}` : "";
+  return miss.length === 0;
+}
+
+function update() {
+  $("preview").textContent = buildText();
+  // DJ出演を選んだときだけ報酬の注意書きを隠す
+  $("budgetNote").hidden = $("t3").checked;
+  // DJ出演を選んだときは依頼内容の例文を切り替え
+  $("detail").placeholder = $("t3").checked ? DJ_EXAMPLE : DEFAULT_EXAMPLE;
+}
+const DEFAULT_EXAMPLE = $("detail").placeholder;
+const DJ_EXAMPLE = "日程・会場情報・機材等をご記入いただけますと助かります";
+document.querySelectorAll("#reqForm input, #reqForm textarea").forEach(el => {
+  el.addEventListener("input", update);
+  el.addEventListener("change", update);
+});
+update();
+
+$("sendX").addEventListener("click", () => {
+  if (!check()) return;
+  const url = `https://x.com/messages/compose?recipient_id=${X_USER_ID}&text=${encodeURIComponent(buildText())}`;
+  window.open(url, "_blank", "noopener");
+});
+
+$("sendMail").addEventListener("click", () => {
+  if (!check()) return;
+  const v = values();
+  const subject = `【依頼】${v.type}${v.event ? "（" + v.event + "）" : ""}`;
+  location.href = `mailto:${MAIL.join("@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText())}`;
+});
+
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildText());
+    $("copy").textContent = "コピーしました";
+  } catch (e) {
+    $("copy").textContent = "コピーできませんでした";
+  }
+  setTimeout(() => $("copy").textContent = "文面をコピー", 2000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ちゃんく（音ゲー・企画）| ちゃんく / DJ Chang.K</title>
+<meta name="description" content="音ゲーの非公式大会・イベントを企画するオーガナイザー「ちゃんく」の活動歴。">
+<meta property="og:title" content="ちゃんく（音ゲー・企画）">
+<meta property="og:description" content="音ゲー大会の企画・運営・配信の活動歴">
+<meta property="og:image" content="icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo">Chang<span>.</span>K</a>
+    <button class="menu-btn" type="button">MENU</button>
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="otoge.html" class="current">ちゃんく（音ゲー・企画）</a></li>
+      <li><a href="dj.html">DJ Chang.K</a></li>
+      <li><a href="request.html">できること・依頼</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero small">
+  <div class="icon" data-fallback="ち"><img src="icon.png" alt="ちゃんくのアイコン" onerror="this.parentElement.textContent=this.parentElement.dataset.fallback"></div>
+  <h1>ちゃんく</h1>
+  <div class="role">音ゲー大会　企画・運営・配信</div>
+</section>
+
+<main>
+
+  <!-- ================= プロフィール ================= -->
+  <section class="block" style="padding-top:30px">
+    <div class="sec-title"><h2>プロフィール</h2><small>PROFILE</small></div>
+    <div class="card">
+      <p>2013年頃から音ゲーにハマり、現在は緩く音ゲープレイヤーとして遊びつつ、大会運営をはじめ、プレイヤーが活躍する場を創りあげるオーガナイザーとして活動している。</p>
+      <p>非公式の大会やイベントを企画し、主催・運営リーダーから配信・スタジオ設営、現地カメラ、選手案内まで、大会の表と裏の両方を担う。</p>
+    </div>
+    <div class="card">
+      <dl class="facts">
+        <dt>音ゲー歴</dt><dd>2013年頃〜</dd>
+        <dt>メイン機種</dt><dd>maimai（MAX RATING 16040）</dd>
+        <dt>企画で関わったタイトル</dt><dd>ユメステ ／ プロセカ ／ 太鼓の達人</dd>
+        <dt>主な担当</dt><dd>
+          <div class="chips">
+            <span class="chip">主催</span><span class="chip">運営リーダー</span><span class="chip">配信</span>
+            <span class="chip">スタジオ設営</span><span class="chip">予選進行</span><span class="chip">現地カメラ</span><span class="chip">選手案内</span>
+          </div>
+        </dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= 活動歴 ================= -->
+  <section class="block">
+    <div class="sec-title"><h2>活動歴</h2><small>HISTORY</small></div>
+    <div class="tabs" id="tabs"></div>
+    <ul class="timeline" id="timeline"></ul>
+  </section>
+
+  <!-- ================= 配信アーカイブ ================= -->
+  <section class="block">
+    <div class="sec-title"><h2>関与した大会の配信</h2><small>ARCHIVE</small></div>
+    <!-- 活動歴に登録した配信からランダムで1本表示（ページを開くたびに変わる） -->
+    <div class="yt-wrap" style="margin-top:0" id="randomArchive"></div>
+    <div class="random-meta">
+      <span id="randomTitle" class="muted"></span>
+      <button type="button" class="yt-btn" id="randomNext">↻ 別の配信を見る</button>
+    </div>
+    <p class="note" style="margin-top:10px"><a class="accent" href="https://www.youtube.com/playlist?list=PLRprz6OQitkU" target="_blank" rel="noopener">YouTubeで再生リストを開く ↗</a></p>
+  </section>
+
+  <section class="block">
+    <div class="next">
+      <span class="label">REQUEST</span>
+      <span class="body">大会の企画・運営補助・配信のご相談はこちら</span>
+      <a href="request.html" class="more" style="margin:0 0 0 auto">依頼ページへ →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="index.html">トップ</a>
+    <a href="dj.html">DJ Chang.K</a>
+    <a href="request.html">できること・依頼</a>
+  </div>
+  © <span class="year"></span> ちゃんく / DJ Chang.K
+</footer>
+
+<script src="common.js"></script>
+<script>
+/* =====================================================
+   ▼ 活動歴はここを編集するだけでOK（新しい順に自動で並びます）
+   date : "2026-09" のように 年-月
+   game : 絞り込みボタンに出るタイトル名
+   title: 大会名
+   host : 主催者（自分の主催なら空でOK）
+   roles: 担当した役割（いくつでも）
+   yt   : その大会の配信アーカイブのYouTube URL
+          空のままだと「関与した大会」の再生リストが開きます
+   archive: false を付けると「配信アーカイブを見る」を出しません（配信なしの大会用）
+   ===================================================== */
+const HISTORY = [
+  { date: "2026-09", game: "ユメステ", title: "Final Vertex by Ring.K", host: "Ring.K 主催",
+    roles: ["運営リーダー", "予選進行", "本戦現地カメラ", "選手案内"], yt: "https://www.youtube.com/live/t37eJ-XkRwA" },
+  { date: "2026-09", game: "ユメステ", title: "Acthythm Revue APマラソン", host: "ねねね 主催",
+    roles: ["運営リーダー", "配信"], yt: "https://www.youtube.com/live/_vmOmP4Rg_s" },
+  { date: "2026-08", game: "ユメステ", title: "紅白戦-L’intermezzo-", host: "",
+    roles: ["主催", "運営リーダー"], yt: "https://www.youtube.com/live/CYZ1ocpXcTQ" },
+  { date: "2026-04", game: "ユメステ", title: "Weltmeister from kaya", host: "kaya 主催／KMSGAMES公認コミュニティ大会",
+    roles: ["運営リーダー"], yt: "https://www.youtube.com/live/JQPiHgZ6PC0" },
+  { date: "2026-02", game: "プロセカ", title: "腐食杯", host: "腐食 主催",
+    roles: ["配信", "スタジオ設営"], yt: "https://www.youtube.com/live/_pW880YfYGk" },
+  { date: "2025-12", game: "ユメステ", title: "紅白戦-L’Ouverture-", host: "",
+    roles: ["主催", "運営リーダー"], yt: "https://www.youtube.com/live/6E-TuTbRdV4" },
+  { date: "2025-09", game: "ユメステ", title: "Acthythm Revue", host: "ねねね 主催",
+    roles: ["配信全般"], yt: ["https://www.youtube.com/live/xES5fCHhFuc", "https://www.youtube.com/live/cj0eY6cSWxA"], ytLabels: ["DAY1", "DAY2"] },
+  { date: "2025-05", game: "ユメステ", title: "PLATINUM2nd クラン対抗戦 -土台vsぽらりす-", host: "Termoppy 主催",
+    roles: ["配信", "スタジオ設営"], yt: "https://www.youtube.com/live/ggzhNyfB6RQ" },
+  { date: "2025-02", game: "プロセカ", title: "Mido*杯2nd", host: "Mido* 主催",
+    roles: ["配信"], yt: "https://www.youtube.com/live/gh5KDP19cQk" },
+  { date: "2024-12", game: "ユメステ", title: "紅白戦2024", host: "",
+    roles: ["主催", "運営リーダー"], yt: "https://www.youtube.com/live/X3DJR63rU8M" },
+  { date: "2017-01", game: "太鼓の達人", title: "ACT長浜店 店舗大会", host: "参加者 約10名",
+    roles: ["主催"], yt: "", archive: false },
+];
+
+const PLAYLIST = "https://www.youtube.com/playlist?list=PLRprz6OQitkU";
+renderTimeline(HISTORY, document.getElementById("tabs"), document.getElementById("timeline"), PLAYLIST);
+
+// ---- 関与した大会の配信：ランダム表示 ----
+const ARCHIVES = HISTORY.flatMap(h => [].concat(h.yt || []).filter(Boolean).map((u, i, arr) => ({
+  src: ytEmbed(u),
+  title: h.title + (arr.length > 1 ? `（${(h.ytLabels && h.ytLabels[i]) || i + 1}）` : "")
+})));
+let lastPick = -1;
+function showRandom() {
+  if (!ARCHIVES.length) return;
+  let n;
+  do { n = Math.floor(Math.random() * ARCHIVES.length); } while (ARCHIVES.length > 1 && n === lastPick);
+  lastPick = n;
+  const a = ARCHIVES[n];
+  document.getElementById("randomArchive").innerHTML = `<iframe src="${a.src}" title="${esc(a.title)}" loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  document.getElementById("randomTitle").textContent = `再生中：${a.title}`;
+}
+document.getElementById("randomNext").onclick = showRandom;
+showRandom();
+</script>
+</body>
+</html>

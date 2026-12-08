@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ちゃんく / DJ Chang.K</title>
+<meta name="description" content="音ゲーの大会企画・運営とDJの二つの名義で活動する、ちゃんく / DJ Chang.K のポートフォリオサイト。">
+<!-- Xなどでシェアされたときの表示 -->
+<meta property="og:title" content="ちゃんく / DJ Chang.K">
+<meta property="og:description" content="音ゲー / DJ　企画・企画補助・出演">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="credit">このページはClaude AIにより制作されています</div>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo">Chang<span>.</span>K</a>
+    <button class="menu-btn" type="button">MENU</button>
+    <ul>
+      <li><a href="index.html" class="current">トップ</a></li>
+      <li><a href="otoge.html">ちゃんく（音ゲー・企画）</a></li>
+      <li><a href="dj.html">DJ Chang.K</a></li>
+      <li><a href="request.html">できること・依頼</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= トップ ================= -->
+<section class="hero">
+  <!-- アイコン: 同じフォルダに icon.png を置くと表示されます -->
+  <div class="icon" data-fallback="ち"><img src="icon.png" alt="ちゃんくのアイコン" onerror="this.parentElement.textContent=this.parentElement.dataset.fallback"></div>
+  <h1>ちゃんく<span class="slash">/</span>Chang.K</h1>
+  <div class="role">音ゲー / DJ　企画・企画補助・出演</div>
+  <div class="sns-row">
+    <a href="https://x.com/Wang_chank" target="_blank" rel="noopener">X <small>@Wang_chank</small></a>
+    <a href="https://www.youtube.com/@wang_chank" target="_blank" rel="noopener">YouTube <small>@wang_chank</small></a>
+    <a href="https://discord.com/users/1416603263016374293" target="_blank" rel="noopener">Discord <small>chank_114</small></a>
+  </div>
+</section>
+
+<!-- ================= 動画 → 字幕 → カットイン → 写真 → 字幕 の演出 =================
+     すべてスクロールに合わせて進む（上に戻ると巻き戻る）。タイミングは common.js の SHOWCASE で調整
+     ・動画：横長 video-wide.mp4 ／ 縦長（スマホ用）video-tall.mp4
+     ・カットイン後の写真：横長 photo-dj.jpg ／ 縦長（スマホ用）photo-dj-tall.jpg
+     ※ 縦長のファイルが無いあいだは、スマホでも横長のものを中央で切り出して表示
+     ・カットイン：cutin/ と cutin-sp/ フォルダ -->
+<section class="showcase" id="showcase">
+  <div class="showcase-sticky">
+    <div class="showcase-stage">
+      <div class="showcase-card">
+        <video class="showcase-video" data-wide="video-wide.mp4" data-tall="video-tall.mp4"
+               muted loop playsinline autoplay preload="metadata"></video>
+        <img class="showcase-photo" data-wide="photo-dj.jpg" data-tall="photo-dj-tall.jpg" alt="DJ Chang.K としてプレイ中の様子">
+        <div class="showcase-vignette"></div>
+      </div>
+      <!-- ▼ スライド字幕（文言は自由に書き換えOK） -->
+      <div class="slide slide-1"><span class="slide-line"></span><p class="slide-text">企画・配信・裏方</p></div>
+      <div class="slide slide-2"><span class="slide-line"></span><p class="slide-text">音ゲー</p></div>
+      <div class="slide slide-3"><span class="slide-line"></span><p class="slide-text">DJ活動中</p></div>
+    </div>
+    <canvas class="cutin" id="cutin" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<main>
+
+  <!-- ================= 次の予定 ================= -->
+  <section class="block" style="padding-top:20px">
+    <div class="next sched">
+      <span class="label">NEXT</span>
+      <!-- ▼ 予定の追加・変更は schedule.js で行う -->
+      <div id="schedule"></div>
+    </div>
+    <div class="next sched past-wrap" hidden>
+      <span class="label">PAST</span>
+      <div id="past"></div>
+    </div>
+  </section>
+
+  <!-- ================= 自己紹介 ================= -->
+  <section class="block" id="about">
+    <div class="sec-title"><h2>自己紹介</h2><small>PROFILE</small></div>
+
+    <div class="card">
+      <p>1998年生まれ、会社員。京都・大阪・名古屋を中心に、音ゲーの大会企画・運営とDJの二つの名義で活動している。</p>
+    </div>
+
+    <div class="intro-split">
+      <div class="card">
+        <div class="tagline">ちゃんく</div>
+        <h3>大会をつくるオーガナイザー</h3>
+        <p>2013年頃から音ゲーにハマり、現在は緩くプレイヤーとして遊びつつ、大会運営をはじめ、プレイヤーが活躍する場を創りあげるオーガナイザーとして非公式の大会やイベントを企画している。主な実績は「ユメステ紅白戦」主催、「Final Vertex by Ring.K」運営リーダーなど。</p>
+        <a href="otoge.html" class="more">詳しく見る →</a>
+      </div>
+      <div class="card">
+        <div class="tagline">Chang.K</div>
+        <h3>StellaRhythm レギュラーDJ</h3>
+        <p>2025年末からDJ活動に興味を持ち、現在も練習中。ワールドダイスター中心のDJイベント「StellaRhythm」でレギュラーDJを務める。音ゲー・ボカロ・アニメを中心にプレイする。</p>
+        <a href="dj.html" class="more">詳しく見る →</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="tagline">配信・機材設営</div>
+      <h3>“何とかする” がモットー</h3>
+      <p>配信や音響機材の設営も行う。自身や依頼者の予算・手持ち機材をヒアリングしたうえで、完璧だけにこだわらず、自身と依頼者が納得できる範囲で機材環境を打ち合わせ、作り上げていく。</p>
+      <a href="request.html" class="more ghost">できること・依頼について →</a>
+    </div>
+  </section>
+
+  <!-- ================= 所有機材 ================= -->
+  <section class="block" id="gear">
+    <div class="sec-title"><h2>主な所有機材</h2><small>EQUIPMENT</small></div>
+    <dl class="gear">
+      <div><dt>PC</dt><dd>Ryzen 7 5800X ／ Radeon RX 6700 XT</dd></div>
+      <div><dt>マイク</dt><dd>AT2020<br>ATR1300x ×3<br>Lark M2</dd></div>
+      <div><dt>ミキサー</dt><dd>MG12XU</dd></div>
+      <div><dt>DJ</dt><dd>DDJ-FLX4</dd></div>
+      <div><dt>その他</dt><dd>グリーンバック・スピーカー・映像／音声ケーブル等</dd></div>
+    </dl>
+    <p class="note" style="margin-top:14px">これらの機材を使った配信・現場設営のご相談も受け付けています。→ <a href="request.html" class="accent">できること・依頼</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="otoge.html">ちゃんく（音ゲー・企画）</a>
+    <a href="dj.html">DJ Chang.K</a>
+    <a href="request.html">できること・依頼</a>
+  </div>
+  © <span class="year"></span> ちゃんく / DJ Chang.K
+</footer>
+
+<script src="common.js"></script>
+<script src="schedule.js"></script>
+</body>
+</html>

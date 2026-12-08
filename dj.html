@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Chang.K | ちゃんく / DJ Chang.K</title>
+<meta name="description" content="音ゲー・ボカロ・アニメを中心にプレイするDJ「DJ Chang.K」のプロフィールと出演歴。">
+<meta property="og:title" content="DJ Chang.K">
+<meta property="og:description" content="StellaRhythm レギュラーDJ ／ 音ゲー・ボカロ・アニメ">
+<meta property="og:image" content="icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo">Chang<span>.</span>K</a>
+    <button class="menu-btn" type="button">MENU</button>
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="otoge.html">ちゃんく（音ゲー・企画）</a></li>
+      <li><a href="dj.html" class="current">DJ Chang.K</a></li>
+      <li><a href="request.html">できること・依頼</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero small">
+  <div class="icon" data-fallback="C"><img src="icon.png" alt="DJ Chang.Kのアイコン" onerror="this.parentElement.textContent=this.parentElement.dataset.fallback"></div>
+  <h1>DJ Chang.K</h1>
+  <div class="role">StellaRhythm レギュラーDJ</div>
+</section>
+
+<main>
+
+  <section class="block" style="padding-top:20px">
+    <div class="next sched">
+      <span class="label">NEXT</span>
+      <!-- ▼ 予定の追加・変更は schedule.js で行う -->
+      <div id="schedule"></div>
+    </div>
+    <div class="next sched past-wrap" hidden>
+      <span class="label">PAST</span>
+      <div id="past"></div>
+    </div>
+  </section>
+
+  <!-- ================= プロフィール ================= -->
+  <section class="block">
+    <div class="sec-title"><h2>プロフィール</h2><small>PROFILE</small></div>
+    <div class="card">
+      <p>2025年末からDJ活動に興味を持ち、現在も練習中。ワールドダイスター中心のDJイベント「StellaRhythm」でレギュラーDJを務める。</p>
+      <p>音ゲー・ボカロ・アニメを中心にプレイする。</p>
+    </div>
+    <div class="card">
+      <dl class="facts">
+        <dt>DJ歴</dt><dd>2025年末〜</dd>
+        <dt>メインジャンル</dt><dd>
+          <div class="chips"><span class="chip">音ゲー</span><span class="chip">ボカロ</span><span class="chip">アニメ</span></div>
+        </dd>
+        <dt>レギュラー</dt><dd>StellaRhythm（ワールドダイスター中心DJイベント）</dd>
+        <dt>使用機材</dt><dd>DDJ-FLX4 ／ rekordbox</dd>
+        <dt>主な活動地域</dt><dd>京都・大阪・名古屋</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= 出演歴 ================= -->
+  <section class="block">
+    <div class="sec-title"><h2>出演歴</h2><small>HISTORY</small></div>
+    <ul class="timeline" id="timeline"></ul>
+  </section>
+
+  <section class="block">
+    <div class="next">
+      <span class="label">BOOKING</span>
+      <span class="body">DJ出演のご依頼はこちら</span>
+      <a href="request.html?type=dj" class="more" style="margin:0 0 0 auto">依頼ページへ →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="index.html">トップ</a>
+    <a href="otoge.html">ちゃんく（音ゲー・企画）</a>
+    <a href="request.html">できること・依頼</a>
+  </div>
+  © <span class="year"></span> ちゃんく / DJ Chang.K
+</footer>
+
+<script src="common.js"></script>
+<script src="schedule.js"></script>
+<script>
+/* =====================================================
+   ▼ 出演歴はここを編集するだけでOK（新しい順に自動で並びます）
+   yt にDJミックスや出演時の動画URLを入れると再生ボタンが出ます
+   ===================================================== */
+const HISTORY = [
+  { date: "2026-12", dot: "#ff3b6b", game: "", title: "StellaRhythm-vol.3-", host: "",
+    roles: ["レギュラー出演", "受付をQRコードの自作システムへ移行"], yt: "" },
+  { date: "2026-07", dot: "#ff3b6b", game: "", title: "StellaRhythm-vol.2-", host: "初出演（以降レギュラー）",
+    roles: ["DJ出演"], yt: "" },
+];
+
+renderTimeline(HISTORY, null, document.getElementById("timeline"));
+</script>
+</body>
+</html>
