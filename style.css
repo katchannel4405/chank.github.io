@@ -316,6 +316,12 @@ section.block { padding: 80px 0 10px; }
 .tl.open .tl-detail-inner { padding-top: 14px; margin-top: 12px; border-top: 1px solid var(--line); }
 .tl-detail-inner p { font-size: 14px; line-height: 1.9; color: var(--text); }
 .tl-detail-inner p + p { margin-top: 10px; }
+.tl-h { font-size: 19.6px;  /* 本文(14px)の1.4倍 */ font-weight: 900; line-height: 1.4; margin: 16px 0 6px; }
+.tl-detail-inner > .tl-h:first-child, .tl-images + .tl-h { margin-top: 0; }
+.tl-fig { margin: 12px 0; }
+.tl-fig img { width: 100%; max-height: 420px; object-fit: contain; background: #000; border-radius: 8px; border: 1px solid var(--line); }
+.tl-fig figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.tl-detail-inner p a { text-decoration: underline; text-underline-offset: 3px; }
 .tl-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
 .tl-images img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 .yt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

@@ -294,6 +294,54 @@ function ytEmbed(v) {
 }
 
 /**
+ * 「詳細」の文章を表示用に変換する（かんたんな書き方に対応）
+ *   # 見出し              … 行の頭に「# 」で見出し（大きい文字）
+ *   ![説明](写真.jpg)     … その行に写真を入れる（文章の途中でもOK）
+ *   [文字](https://…)    … 文字にリンクを付ける
+ *   空行                  … 段落の区切り
+ */
+function safeUrl(u) {
+  u = String(u).trim();
+  if (/^(https?:\/\/|mailto:)/i.test(u)) return u;           // http / https / mailto
+  if (/^[\w\-./%]+$/.test(u) && !u.includes("..")) return u;  // サイト内のファイル（photo/xxx.jpg など）
+  return "";
+}
+function inlineDetail(text) {
+  // [文字](URL) だけをリンクにして、それ以外はそのまま文字として表示
+  let out = "", last = 0;
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(last, m.index));
+    const url = safeUrl(m[2]);
+    const external = /^https?:/i.test(url);
+    out += url ? `<a class="accent" href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ""}>${esc(m[1])}</a>` : esc(m[0]);
+    last = re.lastIndex;
+  }
+  return out + esc(text.slice(last));
+}
+function renderDetail(src) {
+  const lines = String(src).replace(/\r\n?/g, "\n").trim().split("\n");
+  let html = "", para = [];
+  const flush = () => { if (para.length) { html += `<p>${para.map(inlineDetail).join("<br>")}</p>`; para = []; } };
+  for (const raw of lines) {
+    const line = raw.trim();
+    let m;
+    if (!line) { flush(); continue; }
+    if ((m = line.match(/^#\s+(.+)$/))) { flush(); html += `<h4 class="tl-h">${inlineDetail(m[1])}</h4>`; continue; }
+    if ((m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+      flush();
+      const url = safeUrl(m[2]);
+      if (url) html += `<figure class="tl-fig"><a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="${esc(m[1])}" loading="lazy"></a>${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ""}</figure>`;
+      continue;
+    }
+    para.push(line);
+  }
+  flush();
+  return html;
+}
+
+/**
  * 活動歴のタイムラインを描画する
  * items : [{ date, game, title, host, roles:[...], yt }]
  * tabsEl: 絞り込みボタンを入れる要素（null なら絞り込みなし）
@@ -357,7 +405,7 @@ function renderTimeline(items, tabsEl, listEl, fallbackYt) {
           ${hasDetail ? `<div class="tl-detail"><div class="tl-detail-inner">
             ${images.length ? `<div class="tl-images">${images.map(src =>
               `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(it.title)} の写真" loading="lazy"></a>`).join("")}</div>` : ""}
-            ${it.detail ? String(it.detail).trim().split(/\n\s*\n/).map(par => `<p>${esc(par).replace(/\n/g, "<br>")}</p>`).join("") : ""}
+            ${it.detail ? renderDetail(it.detail) : ""}
           </div></div>` : ""}
         </div>
       </li>`;
