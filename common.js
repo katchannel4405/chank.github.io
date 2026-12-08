@@ -322,19 +322,28 @@ function inlineDetail(text) {
 }
 function renderDetail(src) {
   const lines = String(src).replace(/\r\n?/g, "\n").trim().split("\n");
-  let html = "", para = [];
-  const flush = () => { if (para.length) { html += `<p>${para.map(inlineDetail).join("<br>")}</p>`; para = []; } };
+  let html = "", para = [], figs = [];
+  const fig = f => `<figure class="tl-fig"><a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.alt)}" loading="lazy"></a>${f.alt ? `<figcaption>${esc(f.alt)}</figcaption>` : ""}</figure>`;
+  // 写真が1枚だけなら大きく、続けて2枚以上なら小さくして横一列に並べる
+  const flushFigs = () => {
+    if (figs.length === 1) html += fig(figs[0]);
+    else if (figs.length > 1) html += `<div class="tl-figrow">${figs.map(fig).join("")}</div>`;
+    figs = [];
+  };
+  const flush = () => { flushFigs(); if (para.length) { html += `<p>${para.map(inlineDetail).join("<br>")}</p>`; para = []; } };
   for (const raw of lines) {
     const line = raw.trim();
     let m;
     if (!line) { flush(); continue; }
-    if ((m = line.match(/^#\s+(.+)$/))) { flush(); html += `<h4 class="tl-h">${inlineDetail(m[1])}</h4>`; continue; }
-    if ((m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
-      flush();
-      const url = safeUrl(m[2]);
-      if (url) html += `<figure class="tl-fig"><a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="${esc(m[1])}" loading="lazy"></a>${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ""}</figure>`;
+    const im = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (im) {   // 写真の行：続けて並んだ写真はまとめる
+      if (para.length) { html += `<p>${para.map(inlineDetail).join("<br>")}</p>`; para = []; }
+      const url = safeUrl(im[2]);
+      if (url) figs.push({ url, alt: im[1] });
       continue;
     }
+    flushFigs();
+    if ((m = line.match(/^#\s+(.+)$/))) { flush(); html += `<h4 class="tl-h">${inlineDetail(m[1])}</h4>`; continue; }
     para.push(line);
   }
   flush();
