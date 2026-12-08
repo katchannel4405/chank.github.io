@@ -148,6 +148,16 @@
           <button type="button" id="sendMail" class="sub">メールで送る</button>
           <button type="button" id="copy" class="sub">文面をコピー</button>
         </div>
+        <!-- 「メールで送る」を押すと開く：使っているメールに合わせて選んでもらう -->
+        <div class="mail-panel" id="mailPanel" hidden>
+          <p class="mail-ttl">メールの送り方を選んでください（宛先・件名・本文は入力済みで開きます）</p>
+          <div class="send">
+            <a id="mailApp" class="mail-btn" href="#">メールアプリで開く</a>
+            <a id="mailGmail" class="mail-btn" href="#" target="_blank" rel="noopener">Gmailで開く</a>
+          </div>
+          <p class="note">どちらも開かない場合は、宛先 <span id="mailAddr" class="accent"></span>
+            <button type="button" id="copyAddr" class="mini">アドレスをコピー</button> に「文面をコピー」した内容を送ってください。</p>
+        </div>
         <p class="note">※ DMの画面で送信を押すまで、内容が送られることはありません。うまく開かない場合は「文面をコピー」して <a class="accent" href="https://x.com/Wang_chank" target="_blank" rel="noopener">@Wang_chank</a> へのDMに貼り付けてください。</p>
       </form>
     </div>
@@ -234,11 +244,30 @@ $("sendX").addEventListener("click", () => {
   window.open(url, "_blank", "noopener");
 });
 
+// メール：宛先・件名・本文を入れた状態で開くリンクを作る
+function mailLinks() {
+  const v = values();
+  const to = MAIL.join("@");
+  const subject = `【依頼】${v.type}${v.event ? "（" + v.event + "）" : ""}`;
+  const body = buildText().replace(/\n/g, "\r\n");   // メールの改行は CRLF が確実
+  $("mailApp").href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $("mailGmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $("mailAddr").textContent = to;
+}
 $("sendMail").addEventListener("click", () => {
   if (!check()) return;
-  const v = values();
-  const subject = `【依頼】${v.type}${v.event ? "（" + v.event + "）" : ""}`;
-  location.href = `mailto:${MAIL.join("@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText())}`;
+  mailLinks();
+  $("mailPanel").hidden = false;
+  $("mailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+// 入力が変わったらリンクも最新に
+document.querySelectorAll("#reqForm input, #reqForm textarea").forEach(el => el.addEventListener("input", () => { if (!$("mailPanel").hidden) mailLinks(); }));
+// 開く直前にもう一度チェック
+["mailApp", "mailGmail"].forEach(id => $(id).addEventListener("click", e => { if (!check()) { e.preventDefault(); return; } mailLinks(); }));
+$("copyAddr").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(MAIL.join("@")); $("copyAddr").textContent = "コピーしました"; }
+  catch (e) { $("copyAddr").textContent = "コピーできませんでした"; }
+  setTimeout(() => $("copyAddr").textContent = "アドレスをコピー", 2000);
 });
 
 $("copy").addEventListener("click", async () => {

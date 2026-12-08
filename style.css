@@ -347,6 +347,15 @@ section.block { padding: 80px 0 10px; }
 .send button.sub { background: transparent; color: var(--text); border: 1px solid var(--line); }
 .send button:hover { filter: brightness(1.1); }
 .send button:disabled { opacity: .4; cursor: not-allowed; }
+.mail-panel { margin-top: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); }
+.mail-ttl { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.mail-btn {
+  display: inline-block; font-weight: 700; border-radius: 999px; padding: 10px 22px;
+  background: var(--accent); color: #fff; transition: filter .2s;
+}
+.mail-btn:hover { filter: brightness(1.1); }
+.mail-panel .note { margin-top: 12px; }
+.mini { font: inherit; font-size: 12px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; margin-left: 4px; }
 .err { color: var(--accent2); font-size: 13px; min-height: 1.2em; }
 .note { font-size: 13px; color: var(--muted); }
 
