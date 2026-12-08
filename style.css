@@ -188,6 +188,7 @@ body.immersive header { transform: translateY(-100%); }
 }
 .sns-row a:hover { border-color: var(--accent); transform: translateY(-2px); }
 .sns-row a small { color: var(--muted); font-weight: 400; }
+.sns-ico { width: 20px; height: 20px; object-fit: contain; flex: none; }
 
 /* ---------- セクション ---------- */
 main { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
