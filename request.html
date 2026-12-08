@@ -158,7 +158,7 @@
           <p class="note">どちらも開かない場合は、宛先 <span id="mailAddr" class="accent"></span>
             <button type="button" id="copyAddr" class="mini">アドレスをコピー</button> に「文面をコピー」した内容を送ってください。</p>
         </div>
-        <p class="note">※ DMの画面で送信を押すまで、内容が送られることはありません。うまく開かない場合は「文面をコピー」して <a class="accent" href="https://x.com/Wang_chank" target="_blank" rel="noopener">@Wang_chank</a> へのDMに貼り付けてください。</p>
+        <p class="note">※ DMの画面で送信を押すまで、内容が送られることはありません。うまく開かない場合は「文面をコピー」して <a class="accent" href="https://x.com/Wang_chank" target="_blank" rel="noopener">@Wang_chank</a> へのDMに貼り付けるか、<span class="mail-addr accent"></span> 宛にメールで送ってください（件名は不要です）。</p>
       </form>
     </div>
   </section>
@@ -264,6 +264,8 @@ $("sendMail").addEventListener("click", () => {
 document.querySelectorAll("#reqForm input, #reqForm textarea").forEach(el => el.addEventListener("input", () => { if (!$("mailPanel").hidden) mailLinks(); }));
 // 開く直前にもう一度チェック
 ["mailApp", "mailGmail"].forEach(id => $(id).addEventListener("click", e => { if (!check()) { e.preventDefault(); return; } mailLinks(); }));
+// 注意書きの中のアドレスを表示
+document.querySelectorAll(".mail-addr").forEach(el => el.textContent = MAIL.join("@"));
 $("copyAddr").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(MAIL.join("@")); $("copyAddr").textContent = "コピーしました"; }
   catch (e) { $("copyAddr").textContent = "コピーできませんでした"; }
